@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Poddo's colour palette (from the brand board) */
+@theme {
+  --color-ivory: #f8f3e8;
+  --color-ivory-deep: #efe6d4;
+  --color-moss-50: #eef0ea;
+  --color-moss-100: #dde2d6;
+  --color-moss-500: #66745a;
+  --color-moss-700: #4b5642;
+  --color-dusty-50: #faf1f1;
+  --color-dusty-100: #f3e1e1;
+  --color-dusty-300: #dfb7b8;
+  --color-dusty-500: #c98f91;
+  --color-dusty-700: #9c5f62;
+  --color-terracotta-100: #f3e0d9;
+  --color-terracotta-500: #b86f58;
+  --color-terracotta-700: #94523e;
+  --color-gold-100: #f1e9d6;
+  --color-gold-500: #b99a5b;
+  --color-gold-700: #8a7038;
+  --color-cocoa: #4a3830;
+  --color-cocoa-light: #7a6559;
+
+  --font-sans: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  --font-bangla: "Hind Siliguri", "Inter", sans-serif;
+  --font-display: "Cormorant Garamond", "Hind Siliguri", serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+body {
+  @apply bg-ivory text-cocoa antialiased;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-700 disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-terracotta-700 text-white hover:bg-cocoa;
+}
+@utility btn-outline {
+  @apply btn border border-cocoa/30 text-cocoa hover:border-cocoa hover:bg-white/60;
+}
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility input {
+  @apply w-full rounded-xl border border-cocoa/20 bg-white px-4 py-3 text-sm focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-100 focus:outline-none;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-moss-500 uppercase;
+}
