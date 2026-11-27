@@ -149,7 +149,7 @@ export function displayName(product: Product) {
 }
 
 // Advance asked before shipping (from Poddo's posts):
-// everyday sarees → delivery charge, everything else → 30% of price
+// everyday sarees pay the delivery charge, everything else pays 30% of the price
 export function needsPercentAdvance(product: Product) {
   return product.collection !== 'everyday'
 }

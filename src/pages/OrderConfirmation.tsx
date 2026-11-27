@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import type { IconType } from 'react-icons'
+import { LuMailOpen, LuPaintbrush, LuTruck, LuWallet } from 'react-icons/lu'
 import { Link, useParams } from 'react-router-dom'
 import { SocialLinks } from '../components/TrustBadges'
 import { site } from '../data/site'
@@ -48,10 +51,12 @@ export default function OrderConfirmation() {
 
       <div className="mt-6 rounded-2xl bg-white/70 p-6 ring-1 ring-cocoa/10">
         <h2 className="font-semibold text-cocoa">What happens next</h2>
-        <ol className="mt-4 space-y-3 text-sm text-cocoa">
-          <li>💳 We confirm your order as soon as the advance arrives.</li>
-          <li>🎨 Your piece is checked (or painted, for custom orders) and packed with love{order.customer.giftNote ? ' — with your handwritten note' : ''}.</li>
-          <li>🚚 Delivery in {site.delivery[order.zone].days} after confirmation.</li>
+        <ol className="mt-4 space-y-2 text-sm text-cocoa">
+          <Step icon={LuWallet}>We confirm your order as soon as the advance arrives.</Step>
+          <Step icon={LuPaintbrush}>
+            Your piece is checked (or painted, for custom orders) and packed with love{order.customer.giftNote ? ' — with your handwritten note' : ''}.
+          </Step>
+          <Step icon={LuTruck}>Delivery in {site.delivery[order.zone].days} after confirmation.</Step>
         </ol>
       </div>
 
@@ -81,7 +86,12 @@ export default function OrderConfirmation() {
         <p className="mt-4 text-sm text-cocoa-light">
           Deliver to: {order.customer.address}, {order.customer.area}
         </p>
-        {order.customer.giftNote && <p className="mt-2 text-sm text-cocoa-light">💌 Gift note: “{order.customer.giftNote}”</p>}
+        {order.customer.giftNote && (
+          <p className="mt-2 flex items-center gap-2 text-sm text-cocoa-light">
+            <LuMailOpen className="size-4 shrink-0" aria-hidden="true" />
+            Gift note: “{order.customer.giftNote}”
+          </p>
+        )}
         {order.utm.source && (
           <p className="mt-2 text-xs text-cocoa-light/70">
             Referred via: {order.utm.source} / {order.utm.medium} / {order.utm.campaign}
@@ -96,5 +106,16 @@ export default function OrderConfirmation() {
         <SocialLinks className="justify-center text-cocoa" />
       </div>
     </div>
+  )
+}
+
+function Step({ icon: Icon, children }: { icon: IconType; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-dusty-100 text-terracotta-700">
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      <span className="pt-1.5">{children}</span>
+    </li>
   )
 }

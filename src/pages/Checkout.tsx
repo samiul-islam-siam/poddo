@@ -1,3 +1,4 @@
+import { LuGift, LuMailOpen } from 'react-icons/lu'
 import { useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/cart'
@@ -106,7 +107,10 @@ export default function Checkout() {
           <Section title="3. Gift note">
             <label className="flex cursor-pointer items-center gap-3">
               <input type="checkbox" checked={isGift} onChange={(e) => setIsGift(e.target.checked)} className="h-4 w-4 accent-terracotta-700" />
-              <span>This is a gift — add a free handwritten note (chirkut) 💌</span>
+              <span className="flex items-center gap-2">
+                <LuMailOpen className="size-4 shrink-0 text-terracotta-700" aria-hidden="true" />
+                This is a gift — add a free handwritten note (chirkut)
+              </span>
             </label>
             {isGift && (
               <label className="mt-3 block">
@@ -172,7 +176,8 @@ export default function Checkout() {
             </div>
           </dl>
           <p className="mt-4 rounded-xl bg-dusty-100 p-3 text-xs text-cocoa">
-            🎁 {site.launchOffer.title}: {site.launchOffer.lines.join('; ')}.
+            <LuGift className="mr-1.5 inline size-4 align-[-3px] text-terracotta-700" aria-hidden="true" />
+            {site.launchOffer.title}: {site.launchOffer.lines.join('; ')}.
           </p>
           <button type="submit" className="btn-primary mt-6 w-full">
             Place order · {taka(total)}
@@ -191,7 +196,7 @@ export default function Checkout() {
           <div className="mt-5 border-t border-cocoa/10 pt-5 text-center">
             <p className="text-sm text-cocoa-light">Prefer to chat?</p>
             <a href={whatsappLink(chatText)} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-moss-700 hover:underline">
-              Send this order on WhatsApp →
+              Send this order on WhatsApp
             </a>
           </div>
         </aside>

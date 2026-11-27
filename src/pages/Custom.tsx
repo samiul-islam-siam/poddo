@@ -109,7 +109,7 @@ export default function Custom() {
           <button className="btn-primary w-full">Send my idea on WhatsApp</button>
           {sent && (
             <p role="status" className="text-center text-sm text-moss-700">
-              Your request opened in WhatsApp — press send and we’ll reply with a sketch and price. 🪷
+              Your request opened in WhatsApp — press send and we’ll reply with a sketch and price.
             </p>
           )}
           <p className="text-center text-xs text-cocoa-light">

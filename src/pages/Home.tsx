@@ -1,3 +1,4 @@
+import { LuGift, LuHeart } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { ProductCard } from '../components/ProductCard'
 import { SocialLinks } from '../components/TrustBadges'
@@ -58,7 +59,10 @@ export default function Home() {
             <p className="eyebrow text-dusty-700">{site.launchOffer.title}</p>
             <ul className="mt-2 space-y-1 font-display text-xl font-semibold text-cocoa sm:text-2xl">
               {site.launchOffer.lines.map((l) => (
-                <li key={l}>🎁 {l}</li>
+                <li key={l} className="flex items-center gap-2.5">
+                  <LuGift className="size-5 shrink-0 text-terracotta-700" aria-hidden="true" />
+                  {l}
+                </li>
               ))}
             </ul>
           </div>
@@ -86,7 +90,7 @@ export default function Home() {
             <p className="mt-1 text-cocoa-light">Our first collection — named after the colours of Bengal.</p>
           </div>
           <Link to="/shop" className="shrink-0 text-sm font-semibold text-terracotta-700 hover:underline">
-            View all →
+            View all
           </Link>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3">
@@ -125,9 +129,9 @@ export default function Home() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((w) => (
             <div key={w.title} className="rounded-2xl bg-white/70 p-6 text-center ring-1 ring-cocoa/10">
-              <div className="text-3xl" aria-hidden="true">
-                {w.icon}
-              </div>
+              <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-dusty-100 text-terracotta-700">
+                <w.icon className="size-6" aria-hidden="true" />
+              </span>
               <h3 className="mt-3 font-semibold text-cocoa">{w.title}</h3>
               <p className="mt-2 text-sm text-cocoa-light">{w.text}</p>
             </div>
@@ -158,8 +162,9 @@ export default function Home() {
           <h2 className="font-display text-3xl font-bold">Care instructions</h2>
           <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
             {careInstructions.map((c, i) => (
-              <li key={c}>
-                <span className="text-dusty-300">♥ {i + 1}</span> {c}
+              <li key={c} className="flex items-center gap-2">
+                <LuHeart className="size-4 shrink-0 fill-dusty-300 text-dusty-300" aria-hidden="true" />
+                <span className="sr-only">{i + 1}.</span> {c}
               </li>
             ))}
           </ol>

@@ -85,7 +85,7 @@ export default function Shop() {
           <p className="mt-2 text-cocoa-light">
             Unique hand-painted designs on organza, silk, half-silk and cotton — for those who always choose something artistic.
           </p>
-          <p className="mt-4 font-semibold text-terracotta-700 group-hover:underline">Pre-order or request a design →</p>
+          <p className="mt-4 font-semibold text-terracotta-700 group-hover:underline">Pre-order or request a design</p>
         </div>
       </Link>
     </div>

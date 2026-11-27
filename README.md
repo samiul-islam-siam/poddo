@@ -28,15 +28,15 @@ Still to confirm (search the code for `TODO`):
 | Prices for Krishnachura, Hemontika, Kusumita and both Panjabis (assumed) | `src/data/products.ts` |
 | Return/exchange rules (not stated on the page) | `policies.returns` in `src/data/site.ts` |
 
-## Pages → path to purchase
+## Pages and the path to purchase
 
 | Stage | Page | Route |
 |---|---|---|
 | Awareness | Home ("Art you can wear", launch offer, collections, made-by-hand story) | `/` |
 | Consideration | Shop (collection filter, sort, premium teaser) | `/shop` |
 | Decision | Product (photo gallery, sizes, advance note, care, trust badges) | `/product/:slug` |
-| Purchase | Cart → Checkout (advance via bKash/Nagad + cash on delivery, gift note, or order on WhatsApp) | `/cart`, `/checkout` |
-| Customisation | Custom order request → WhatsApp | `/custom` |
+| Purchase | Cart, then Checkout (advance via bKash/Nagad + cash on delivery, gift note, or order on WhatsApp) | `/cart`, `/checkout` |
+| Customisation | Custom order request sent via WhatsApp | `/custom` |
 | Post-purchase | Order confirmation, Track order, review CTA | `/order/:id`, `/track` |
 | Trust | About, Contact, FAQ, Policies | `/about`, `/contact`, `/faq`, `/policies/*` |
 

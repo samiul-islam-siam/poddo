@@ -1,3 +1,4 @@
+import { LuCheck } from 'react-icons/lu'
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { site } from '../data/site'
@@ -58,7 +59,7 @@ export default function Track() {
                       done ? 'bg-moss-500 text-white' : 'bg-cocoa/15 text-cocoa-light'
                     }`}
                   >
-                    {done ? '✓' : i + 1}
+                    {done ? <LuCheck className="size-3.5" strokeWidth={3} aria-hidden="true" /> : i + 1}
                   </span>
                   <span className={done ? 'font-medium text-cocoa' : 'text-cocoa-light/70'}>
                     {s}
@@ -78,7 +79,7 @@ export default function Track() {
                 <a href={site.facebookUrl} target="_blank" rel="noreferrer" className="font-semibold underline">
                   Facebook page
                 </a>{' '}
-                helps other customers—and us—so much. 🪷
+                helps other customers—and us—so much.
               </p>
             </div>
           )}

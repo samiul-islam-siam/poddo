@@ -1,3 +1,4 @@
+import { LuPlus } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { faqs } from '../data/site'
 
@@ -10,9 +11,7 @@ export default function Faq() {
           <details key={f.q} className="group rounded-2xl bg-white/70 p-5 ring-1 ring-cocoa/10" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-cocoa">
               {f.q}
-              <span className="text-xl text-terracotta-700 transition group-open:rotate-45" aria-hidden="true">
-                +
-              </span>
+              <LuPlus className="size-5 shrink-0 text-terracotta-700 transition group-open:rotate-45" aria-hidden="true" />
             </summary>
             <p className="mt-3 text-cocoa-light">{f.a}</p>
           </details>

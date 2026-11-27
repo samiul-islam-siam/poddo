@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import type { IconType } from 'react-icons'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LuCircleCheck, LuClock, LuMail, LuMapPin, LuMenu, LuPhone, LuShoppingBag, LuWallet, LuX } from 'react-icons/lu'
+import { SiWhatsapp } from 'react-icons/si'
 import { useCart } from '../context/cart'
 import { site } from '../data/site'
 import { captureUtm, whatsappLink } from '../lib/utils'
-import { Logo } from './Lotus'
+import { Logo, LotusMark } from './Lotus'
 import { SocialLinks } from './TrustBadges'
 
 const YEAR = new Date().getFullYear()
@@ -45,7 +48,8 @@ export function Layout() {
 function AnnouncementBar() {
   return (
     <div className="bg-moss-700 px-4 py-2 text-center text-xs font-medium text-ivory sm:text-sm">
-      🪷 {site.launchOffer.title}: {site.launchOffer.lines.join(' · ')}
+      <LotusMark className="mr-1.5 inline size-4 align-[-3px] text-dusty-300" />
+      {site.launchOffer.title}: {site.launchOffer.lines.join(' · ')}
     </div>
   )
 }
@@ -63,9 +67,7 @@ function Header() {
           aria-label="Open menu"
           aria-expanded={open}
         >
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
+          {open ? <LuX className="size-6" aria-hidden="true" /> : <LuMenu className="size-6" aria-hidden="true" />}
         </button>
         <Link to="/" aria-label="Poddo home">
           <Logo />
@@ -85,10 +87,7 @@ function Header() {
           ))}
         </nav>
         <Link to="/cart" className="relative rounded-full p-2 hover:bg-dusty-100" aria-label={`Cart, ${count} items`}>
-          <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-            <path d="M6 7h12l-1 13H7L6 7z" />
-            <path d="M9 7a3 3 0 016 0" />
-          </svg>
+          <LuShoppingBag className="size-6" strokeWidth={1.6} aria-hidden="true" />
           {count > 0 && (
             <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta-700 px-1 text-xs font-bold text-white">
               {count}
@@ -148,12 +147,12 @@ function Footer() {
         />
         <div>
           <h2 className="text-sm font-semibold tracking-wide text-ivory uppercase">Contact</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>📞 {site.phone}</li>
-            <li>✉️ {site.email}</li>
-            <li>📍 {site.address}</li>
-            <li>🕙 {site.hours}</li>
-            <li>💳 Advance via {site.paymentMethods.join(' / ')}, rest cash on delivery</li>
+          <ul className="mt-3 space-y-2.5 text-sm">
+            <FooterItem icon={LuPhone}>{site.phone}</FooterItem>
+            <FooterItem icon={LuMail}>{site.email}</FooterItem>
+            <FooterItem icon={LuMapPin}>{site.address}</FooterItem>
+            <FooterItem icon={LuClock}>{site.hours}</FooterItem>
+            <FooterItem icon={LuWallet}>Advance via {site.paymentMethods.join(' / ')}, rest cash on delivery</FooterItem>
           </ul>
         </div>
       </div>
@@ -161,6 +160,15 @@ function Footer() {
         © {YEAR} Poddo (পদ্ম) · Rooted in Bengal. Inspired by Nature. Made with Art.
       </div>
     </footer>
+  )
+}
+
+function FooterItem({ icon: Icon, children }: { icon: IconType; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-2.5">
+      <Icon className="mt-0.5 size-4 shrink-0 text-gold-500" aria-hidden="true" />
+      <span>{children}</span>
+    </li>
   )
 }
 
@@ -193,9 +201,7 @@ function ChatButton() {
       className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 ${raised ? 'bottom-24 md:bottom-6' : 'bottom-6'}`}
       aria-label="Chat with us on WhatsApp"
     >
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
-        <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z" />
-      </svg>
+      <SiWhatsapp className="size-7" aria-hidden="true" />
     </a>
   )
 }
@@ -205,7 +211,10 @@ function CartToast() {
   if (!lastAdded) return null
   return (
     <div role="status" className="fixed inset-x-4 top-24 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-cocoa px-4 py-3 text-sm text-ivory shadow-xl">
-      <span>✓ {lastAdded} added to cart</span>
+      <span className="flex items-center gap-2">
+        <LuCircleCheck className="size-5 shrink-0 text-gold-500" aria-hidden="true" />
+        {lastAdded} added to cart
+      </span>
       <Link to="/cart" className="font-semibold text-gold-500">
         View cart
       </Link>

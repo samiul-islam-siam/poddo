@@ -1,3 +1,6 @@
+import type { IconType } from 'react-icons'
+import { LuFlower2, LuGift, LuPaintbrush, LuScissors } from 'react-icons/lu'
+
 // ─────────────────────────────────────────────────────────────
 // Business details for Poddo (পদ্ম). Values marked TODO are
 // placeholders — replace them with the real information.
@@ -30,7 +33,7 @@ export const site = {
     insideDhaka: { label: 'Inside Dhaka', fee: 70, days: '2–3 days' }, // TODO: confirm fee
     outsideDhaka: { label: 'Outside Dhaka', fee: 130, days: '3–5 days' }, // TODO: confirm fee
   },
-  // From the page: everyday sarees → delivery charge in advance; premium & custom → 30% in advance
+  // From the page: everyday sarees pay the delivery charge in advance; premium & custom pay 30% in advance
   premiumAdvanceRate: 0.3,
   paymentMethods: ['bKash', 'Nagad'],
 
@@ -52,11 +55,11 @@ export const whatYouFind = [
   { title: 'Kurti, Kameez & Orna', text: 'Hand-painted on organza, silk or cotton, made to your measurements.' },
 ]
 
-export const pillars = [
-  { icon: '🎨', title: 'Painted by hand', text: 'Every motif is drawn and painted with a brush — no two pieces are exactly alike.' },
-  { icon: '🪷', title: 'Rooted in Bengal', text: 'Tangail tant, block prints and colours from Bengal’s festivals and nature.' },
-  { icon: '✂️', title: 'Customisation available', text: 'Any colour, any size, any design — tell us your story and we will paint it.' },
-  { icon: '💌', title: 'Gift-ready', text: 'Add a handwritten note for someone you love. We pack every order with care.' },
+export const pillars: { icon: IconType; title: string; text: string }[] = [
+  { icon: LuPaintbrush, title: 'Painted by hand', text: 'Every motif is drawn and painted with a brush — no two pieces are exactly alike.' },
+  { icon: LuFlower2, title: 'Rooted in Bengal', text: 'Tangail tant, block prints and colours from Bengal’s festivals and nature.' },
+  { icon: LuScissors, title: 'Customisation available', text: 'Any colour, any size, any design — tell us your story and we will paint it.' },
+  { icon: LuGift, title: 'Gift-ready', text: 'Add a handwritten note for someone you love. We pack every order with care.' },
 ]
 
 export const careInstructions = [

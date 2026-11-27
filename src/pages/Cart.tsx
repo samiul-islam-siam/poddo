@@ -1,3 +1,4 @@
+import { LuGift, LuHeartHandshake, LuMinus, LuPlus } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { ProductImage } from '../components/ProductImage'
 import { useCart } from '../context/cart'
@@ -45,11 +46,11 @@ export default function Cart() {
                 <div className="mt-auto flex items-center justify-between pt-3">
                   <div className="inline-flex items-center rounded-full ring-1 ring-cocoa/20">
                     <button className="h-9 w-9" onClick={() => setQty(r.slug, r.variant, r.qty - 1)} aria-label="Decrease quantity">
-                      −
+                      <LuMinus className="mx-auto size-4" aria-hidden="true" />
                     </button>
                     <span className="w-6 text-center text-sm font-semibold">{r.qty}</span>
                     <button className="h-9 w-9" onClick={() => setQty(r.slug, r.variant, r.qty + 1)} aria-label="Increase quantity">
-                      +
+                      <LuPlus className="mx-auto size-4" aria-hidden="true" />
                     </button>
                   </div>
                   <button onClick={() => remove(r.slug, r.variant)} className="text-sm text-cocoa-light hover:text-terracotta-700">
@@ -61,7 +62,8 @@ export default function Cart() {
           ))}
           {hasSaree !== hasPanjabi && (
             <li className="rounded-2xl bg-gold-100 p-4 text-sm text-gold-700">
-              💞 Make it a pair — {hasSaree ? 'add a hand-painted Panjabi' : 'add a saree'} for a matching saree–Panjabi combo.{' '}
+              <LuHeartHandshake className="mr-1.5 inline size-4 align-[-3px]" aria-hidden="true" />
+              Make it a pair — {hasSaree ? 'add a hand-painted Panjabi' : 'add a saree'} for a matching saree–Panjabi combo.{' '}
               <Link to={`/shop?collection=${hasSaree ? 'panjabi' : 'everyday'}`} className="font-semibold underline">
                 Browse
               </Link>
@@ -81,7 +83,10 @@ export default function Cart() {
               <dd>Calculated at checkout</dd>
             </div>
           </dl>
-          <p className="mt-4 rounded-xl bg-dusty-100 p-3 text-sm text-cocoa">🎁 {site.launchOffer.lines[0]}.</p>
+          <p className="mt-4 flex items-center gap-2 rounded-xl bg-dusty-100 p-3 text-sm text-cocoa">
+            <LuGift className="size-4 shrink-0 text-terracotta-700" aria-hidden="true" />
+            {site.launchOffer.lines[0]}.
+          </p>
           <Link to="/checkout" className="btn-primary mt-6 w-full">
             Proceed to checkout
           </Link>

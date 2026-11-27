@@ -1,3 +1,5 @@
+import { LuMail, LuMapPin, LuPhone } from 'react-icons/lu'
+import { SiFacebook, SiInstagram, SiTiktok, SiWhatsapp } from 'react-icons/si'
 import { useState, type FormEvent } from 'react'
 import { site } from '../data/site'
 import { whatsappLink } from '../lib/utils'
@@ -14,12 +16,12 @@ export default function Contact() {
   }
 
   const channels = [
-    { icon: '💬', title: 'WhatsApp', text: 'Fastest reply', href: whatsappLink('Hi Poddo!') },
-    { icon: '📘', title: 'Facebook', text: 'পদ্ম-Poddo', href: site.facebookUrl },
-    { icon: '📸', title: 'Instagram', text: site.instagramHandle, href: site.instagramUrl },
-    { icon: '🎵', title: 'TikTok', text: site.tiktokHandle, href: site.tiktokUrl },
-    { icon: '📞', title: 'Call us', text: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}` },
-    { icon: '✉️', title: 'Email', text: site.email, href: `mailto:${site.email}` },
+    { icon: SiWhatsapp, title: 'WhatsApp', text: 'Fastest reply', href: whatsappLink('Hi Poddo!') },
+    { icon: SiFacebook, title: 'Facebook', text: 'পদ্ম-Poddo', href: site.facebookUrl },
+    { icon: SiInstagram, title: 'Instagram', text: site.instagramHandle, href: site.instagramUrl },
+    { icon: SiTiktok, title: 'TikTok', text: site.tiktokHandle, href: site.tiktokUrl },
+    { icon: LuPhone, title: 'Call us', text: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}` },
+    { icon: LuMail, title: 'Email', text: site.email, href: `mailto:${site.email}` },
   ]
 
   return (
@@ -37,8 +39,8 @@ export default function Contact() {
                 rel="noreferrer"
                 className="flex h-full flex-col rounded-2xl bg-white/70 p-5 ring-1 ring-cocoa/10 transition hover:ring-dusty-500"
               >
-                <span className="text-2xl" aria-hidden="true">
-                  {c.icon}
+                <span className="flex size-10 items-center justify-center rounded-full bg-dusty-100 text-terracotta-700">
+                  <c.icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 font-semibold text-cocoa">{c.title}</span>
                 <span className="text-sm text-cocoa-light">{c.text}</span>
@@ -46,7 +48,10 @@ export default function Contact() {
             </li>
           ))}
           <li className="rounded-2xl bg-white/70 p-5 ring-1 ring-cocoa/10 sm:col-span-2">
-            <span className="font-semibold text-cocoa">📍 {site.address}</span>
+            <span className="flex items-center gap-2 font-semibold text-cocoa">
+              <LuMapPin className="size-5 text-terracotta-700" aria-hidden="true" />
+              {site.address}
+            </span>
             <p className="text-sm text-cocoa-light">Online store · delivery all over Bangladesh</p>
           </li>
         </ul>

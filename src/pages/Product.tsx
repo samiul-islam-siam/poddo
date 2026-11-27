@@ -1,3 +1,4 @@
+import { LuHeart, LuMinus, LuPlus, LuScissors, LuWallet } from 'react-icons/lu'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ProductCard } from '../components/ProductCard'
@@ -73,13 +74,17 @@ function ProductPage({ product }: { product: Product }) {
           <p className="mt-1 font-bangla text-xl text-dusty-700">({product.nameBn})</p>
 
           <p className="mt-5 text-3xl font-bold text-cocoa">{taka(product.price)}</p>
-          <p className="mt-1 text-sm text-cocoa-light">💳 {advanceText}</p>
+          <p className="mt-1 flex items-center gap-2 text-sm text-cocoa-light">
+            <LuWallet className="size-4 shrink-0 text-moss-500" aria-hidden="true" />
+            {advanceText}
+          </p>
 
           <p className="mt-6 leading-relaxed text-cocoa">{product.description}</p>
 
           {product.customizable && (
             <p className="mt-4 rounded-xl bg-gold-100 p-3 text-sm text-gold-700">
-              ✂️ <strong>Customisable:</strong> any colour, any size, any design.{' '}
+              <LuScissors className="mr-1.5 inline size-4 align-[-3px]" aria-hidden="true" />
+              <strong>Customisable:</strong> any colour, any size, any design.{' '}
               <Link to={`/custom?type=Panjabi&ref=${product.slug}`} className="font-semibold underline">
                 Request your own version
               </Link>
@@ -113,13 +118,13 @@ function ProductPage({ product }: { product: Product }) {
 
           <div className="mt-6 inline-flex items-center rounded-full bg-white ring-1 ring-cocoa/20">
             <button className="h-10 w-10 text-lg" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity">
-              −
+              <LuMinus className="mx-auto size-4" aria-hidden="true" />
             </button>
             <span className="w-8 text-center font-semibold" aria-live="polite">
               {qty}
             </span>
             <button className="h-10 w-10 text-lg" onClick={() => setQty(qty + 1)} aria-label="Increase quantity">
-              +
+              <LuPlus className="mx-auto size-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -137,7 +142,7 @@ function ProductPage({ product }: { product: Product }) {
             rel="noreferrer"
             className="mt-3 inline-flex text-sm font-semibold text-moss-700 hover:underline"
           >
-            Or order on WhatsApp / Messenger →
+            Or order on WhatsApp / Messenger
           </a>
 
           <div className="mt-8 space-y-3">
@@ -167,7 +172,10 @@ function ProductPage({ product }: { product: Product }) {
               <summary className="cursor-pointer font-semibold text-cocoa">Care instructions</summary>
               <ul className="mt-3 grid grid-cols-2 gap-1 text-sm text-cocoa-light">
                 {careInstructions.map((c) => (
-                  <li key={c}>♥ {c}</li>
+                  <li key={c} className="flex items-center gap-2">
+                    <LuHeart className="size-3.5 shrink-0 fill-dusty-300 text-dusty-300" aria-hidden="true" />
+                    {c}
+                  </li>
                 ))}
               </ul>
             </details>
