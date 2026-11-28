@@ -46,10 +46,27 @@ export function Layout() {
 }
 
 function AnnouncementBar() {
+  const { title, lines } = site.launchOffer
+  const [i, setI] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % lines.length), 4000)
+    return () => clearInterval(id)
+  }, [lines.length])
+
   return (
-    <div className="bg-moss-700 px-4 py-2 text-center text-xs font-medium text-ivory sm:text-sm">
-      <LotusMark className="mr-1.5 inline size-4 align-[-3px] text-dusty-300" />
-      {site.launchOffer.title}: {site.launchOffer.lines.join(' · ')}
+    <div className="overflow-hidden bg-moss-700 px-4 py-2 text-center text-xs font-medium text-ivory sm:text-sm">
+      <LotusMark className="mr-1.5 inline size-4 align-[-3px] text-dusty-300 motion-safe:animate-soft-pulse" />
+      <span className="sr-only">
+        {title}: {lines.join(' · ')}
+      </span>
+      <span aria-hidden="true">
+        {title}:{' '}
+        {/* Keyed so the slide-in replays on every change */}
+        <span key={i} className="inline-block motion-safe:animate-offer-in">
+          {lines[i]}
+        </span>
+      </span>
     </div>
   )
 }

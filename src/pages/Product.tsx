@@ -47,9 +47,9 @@ function ProductPage({ product }: { product: Product }) {
         / <span className="text-cocoa">{product.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+      <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:items-start">
         {/* Gallery */}
-        <div className="flex flex-col-reverse gap-3 sm:flex-row">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start lg:sticky lg:top-24">
           <div className="flex gap-2 overflow-x-auto sm:flex-col sm:overflow-visible">
             {Array.from({ length: product.imageCount }, (_, i) => (
               <button
@@ -63,7 +63,7 @@ function ProductPage({ product }: { product: Product }) {
             ))}
           </div>
           <div className="aspect-3/4 flex-1 overflow-hidden rounded-3xl">
-            <ProductImage product={product} index={image} />
+            <ProductImage product={product} index={image} fit="contain" />
           </div>
         </div>
 

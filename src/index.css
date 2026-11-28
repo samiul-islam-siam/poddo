@@ -26,6 +26,30 @@
   --font-bangla: "Hind Siliguri", "Inter", sans-serif;
   --font-display: "Cormorant Garamond", "Hind Siliguri", serif;
   --font-script: "Great Vibes", cursive;
+
+  /* Launch-offer bar */
+  --animate-offer-in: offer-in 0.5s ease-out;
+  --animate-soft-pulse: soft-pulse 2s ease-in-out infinite;
+
+  @keyframes offer-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes soft-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+  }
 }
 
 body {
