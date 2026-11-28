@@ -52,4 +52,4 @@ There is no backend yet. Orders are saved only in the customer's browser (localS
 ## Deploy
 
 - **Vercel**: import the folder or Git repo. Framework preset is Vite. `vercel.json` handles SPA routing.
-- **Netlify**: build command `npm run build`, publish directory `dist`. `public/_redirects` handles SPA routing.
+- **Netlify**: import the Git repo. `netlify.toml` sets the build command, publish directory, Node version and SPA routing.
