@@ -25,7 +25,6 @@ Still to confirm (search the code for `TODO`):
 | What | Where |
 |---|---|
 | WhatsApp/phone, email, bKash/Nagad number, Messenger link, delivery fees | `src/data/site.ts` |
-| Prices for Krishnachura, Hemontika, Kusumita and both Panjabis (assumed) | `src/data/products.ts` |
 | Return/exchange rules (not stated on the page) | `policies.returns` in `src/data/site.ts` |
 
 ## Pages and the path to purchase

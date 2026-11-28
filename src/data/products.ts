@@ -11,7 +11,7 @@ export type Product = {
   name: string
   nameBn: string
   collection: Collection
-  price: number // TODO verify every price with Poddo
+  price: number
   imageCount: number
   tagline: string
   description: string
@@ -48,7 +48,7 @@ export const products: Product[] = [
     name: 'Krishnachura',
     nameBn: 'কৃষ্ণচূড়া',
     collection: 'everyday',
-    price: 1519, // TODO verify — the post shows "১*১৯"
+    price: 1519,
     imageCount: 7,
     tagline: 'Poddo’s first collection',
     description:
@@ -78,7 +78,7 @@ export const products: Product[] = [
     name: 'Hemontika',
     nameBn: 'হেমন্তিকা',
     collection: 'everyday',
-    price: 1615, // TODO verify
+    price: 1615,
     imageCount: 5,
     tagline: 'Poddo’s third addition',
     description:
@@ -92,7 +92,7 @@ export const products: Product[] = [
     name: 'Kusumita',
     nameBn: 'কুসুমিতা',
     collection: 'everyday',
-    price: 1615, // TODO verify
+    price: 1615,
     imageCount: 5,
     tagline: 'Poddo’s fourth addition',
     description:
@@ -107,7 +107,7 @@ export const products: Product[] = [
     name: 'Hand-Painted Panjabi — Collection 1',
     nameBn: 'হ্যান্ডপেইন্টেড পাঞ্জাবি',
     collection: 'panjabi',
-    price: 2500, // TODO verify
+    price: 1500,
     imageCount: 5,
     tagline: 'Your choice, our brushstrokes',
     description:
@@ -123,7 +123,7 @@ export const products: Product[] = [
     name: 'Hand-Painted Panjabi — Collection 2',
     nameBn: 'হ্যান্ডপেইন্টেড পাঞ্জাবি',
     collection: 'panjabi',
-    price: 2500, // TODO verify
+    price: 1500,
     imageCount: 5,
     tagline: 'Hand-painted with love, created just for you',
     description:
